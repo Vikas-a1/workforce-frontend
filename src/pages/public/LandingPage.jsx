@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { motion } from 'framer-motion'
-import { FiSearch, FiUsers, FiCheckCircle, FiStar } from 'react-icons/fi'
+import { FiSearch, FiUsers, FiCheckCircle, FiStar, FiMapPin, FiClock, FiShield } from 'react-icons/fi'
 import { employeeApi } from '../../api/client'
 import { Button, Card, EmployeeCard, Skeleton, StatCard } from '../../components/ui'
 import { SKILL_SUGGESTIONS } from '../../utils/helpers'
@@ -58,21 +58,94 @@ export default function LandingPage() {
             </form>
           </motion.div>
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="card relative overflow-hidden p-0"
+            className="relative"
           >
-            <div
-              className="aspect-[4/3] w-full"
-              style={{
-                background:
-                  'linear-gradient(145deg, #0f766e 0%, #0e7490 45%, #1e3a5f 100%)',
-              }}
-            />
-            <div className="absolute inset-0 flex flex-col justify-end p-6 text-white">
-              <p className="text-sm opacity-80">Trusted workforce platform</p>
-              <p className="text-2xl font-bold">Single hire · Team · Multi-skill crews</p>
+            <div className="hero-visual relative overflow-hidden rounded-2xl">
+              <div className="hero-visual-grid absolute inset-0" aria-hidden />
+              <div className="hero-visual-glow absolute -right-16 -top-16 h-56 w-56 rounded-full" aria-hidden />
+              <div className="hero-visual-glow-2 absolute -bottom-20 -left-10 h-48 w-48 rounded-full" aria-hidden />
+
+              <div className="relative flex min-h-[320px] flex-col justify-between p-6 md:min-h-[380px] md:p-8">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex -space-x-3">
+                    {['#0f766e', '#0e7490', '#1e3a5f', '#115e59'].map((c, i) => (
+                      <motion.span
+                        key={c}
+                        initial={{ opacity: 0, x: -8 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.25 + i * 0.08 }}
+                        className="flex h-11 w-11 items-center justify-center rounded-full border-2 text-xs font-bold text-white shadow-md"
+                        style={{ background: c, borderColor: 'rgba(255,255,255,0.35)' }}
+                      >
+                        {['EL', 'DV', 'DR', 'PL'][i]}
+                      </motion.span>
+                    ))}
+                    <motion.span
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.6 }}
+                      className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-dashed text-xs font-semibold text-white/90"
+                      style={{ borderColor: 'rgba(255,255,255,0.45)', background: 'rgba(255,255,255,0.12)' }}
+                    >
+                      +46
+                    </motion.span>
+                  </div>
+                  <motion.div
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.35 }}
+                    className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white"
+                    style={{ background: 'rgba(255,255,255,0.16)', backdropFilter: 'blur(8px)' }}
+                  >
+                    <FiShield className="opacity-90" />
+                    Verified talent
+                  </motion.div>
+                </div>
+
+                <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                  {[
+                    { icon: FiUsers, title: 'Team crews', sub: 'Book multi-skill groups' },
+                    { icon: FiClock, title: 'Flexible terms', sub: 'Hourly → yearly' },
+                    { icon: FiMapPin, title: 'Local & remote', sub: 'Filter by location' },
+                    { icon: FiStar, title: 'Rated workers', sub: 'Reviews you can trust' },
+                  ].map((item, i) => (
+                    <motion.div
+                      key={item.title}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.4 + i * 0.07 }}
+                      className="flex items-start gap-3 rounded-xl p-3"
+                      style={{ background: 'rgba(255,255,255,0.12)', backdropFilter: 'blur(6px)' }}
+                    >
+                      <span
+                        className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white"
+                        style={{ background: 'rgba(255,255,255,0.18)' }}
+                      >
+                        <item.icon size={16} />
+                      </span>
+                      <div>
+                        <p className="text-sm font-semibold text-white">{item.title}</p>
+                        <p className="text-xs text-white/75">{item.sub}</p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.75 }}
+                  className="mt-6 border-t border-white/20 pt-5"
+                >
+                  <p className="text-sm text-white/80">Trusted workforce platform</p>
+                  <p className="mt-1 text-xl font-bold text-white md:text-2xl">
+                    Single hire · Team · Multi-skill crews
+                  </p>
+                </motion.div>
+              </div>
             </div>
           </motion.div>
         </div>
